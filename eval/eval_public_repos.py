@@ -22,6 +22,8 @@ FAMOUS_REPOS = [
     "https://github.com/langchain-ai/langgraph",
     "https://github.com/stanfordnlp/dspy",
     "https://github.com/mlflow/mlflow",
+    "https://github.com/run-llama/llama_index",
+    "https://github.com/crewAIInc/crewAI",
 ]
 
 
@@ -30,7 +32,7 @@ async def main() -> None:
 
     for url in FAMOUS_REPOS:
         try:
-            repo_name, files, all_tree_paths = await fetch_github_repo_files(url, max_files=35)
+            repo_name, files, all_tree_paths = await fetch_github_repo_files(url, max_files=50)
             report = await run_audit_on_files(
                 repo_url=url,
                 repo_name=repo_name,
@@ -50,14 +52,16 @@ async def main() -> None:
                     "latency_ms": report.total_latency_ms,
                     "tokens": report.total_tokens,
                     "provider": report.llm_provider_used,
-                    "top_findings": [
+                    "all_findings": [
                         {
+                            "id": f.id,
                             "severity": f.severity,
                             "category": f.category,
                             "title": f.title,
                             "file": f"{f.file_path}:{f.line_start}",
+                            "evidence": f.evidence[:160],
                         }
-                        for f in report.findings[:5]
+                        for f in report.findings
                     ],
                 }
             )

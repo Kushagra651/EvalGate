@@ -1,0 +1,68 @@
+{
+  "audit_scope": "Hand-labeled all 37 static-deterministic findings emitted across 7 famous OSS repos (50 sampled files each)",
+  "repos_audited": [
+    "huggingface/smolagents",
+    "confident-ai/deepeval",
+    "langchain-ai/langgraph",
+    "stanfordnlp/dspy",
+    "mlflow/mlflow",
+    "run-llama/llama_index",
+    "crewAIInc/crewAI"
+  ],
+  "summary": {
+    "total_findings": 37,
+    "true_positives": 20,
+    "false_positives": 17,
+    "real_world_precision": 0.5405,
+    "false_positive_breakdown": {
+      "optional_import_or_commented_except_pass": 8,
+      "xml_streaming_parser_while_true": 4,
+      "interactive_cli_input_while_true": 2,
+      "framework_without_app_eval_flag": 2,
+      "expected_file_not_found_pass": 1
+    }
+  },
+  "labeled_findings": [
+    {"repo": "huggingface/smolagents", "id": "AST-001", "file": "examples/open_deep_research/scripts/mdconvert.py:274", "label": "TP", "reason": "Broad except Exception: pass"},
+    {"repo": "huggingface/smolagents", "id": "AST-002", "file": "examples/open_deep_research/scripts/mdconvert.py:992", "label": "FP", "reason": "Intentional FileNotFoundError fallback"},
+    {"repo": "huggingface/smolagents", "id": "AST-003", "file": "examples/open_deep_research/scripts/mdconvert.py:994", "label": "FP", "reason": "Intentional IsADirectoryError fallback"},
+    {"repo": "huggingface/smolagents", "id": "AST-004", "file": "examples/open_deep_research/scripts/mdconvert.py:996", "label": "FP", "reason": "Intentional PermissionError fallback"},
+    {"repo": "huggingface/smolagents", "id": "AST-005", "file": "examples/open_deep_research/scripts/mdconvert.py:318", "label": "TP", "reason": "Broad except Exception: pass"},
+    {"repo": "huggingface/smolagents", "id": "AST-006", "file": "examples/open_deep_research/scripts/mdconvert.py:864", "label": "TP", "reason": "Broad except Exception: pass"},
+    {"repo": "huggingface/smolagents", "id": "AST-007", "file": "examples/open_deep_research/scripts/mdconvert.py:921", "label": "TP", "reason": "Broad except Exception: pass"},
+    {"repo": "huggingface/smolagents", "id": "AST-008", "file": "examples/open_deep_research/scripts/mdconvert.py:443", "label": "TP", "reason": "Broad except Exception: pass"},
+    {"repo": "huggingface/smolagents", "id": "AST-009", "file": "examples/open_deep_research/scripts/text_web_browser.py:304", "label": "FP", "reason": "Intentional NameError check"},
+    {"repo": "huggingface/smolagents", "id": "AST-010", "file": "examples/plan_customization/plan_customization.py:29", "label": "FP", "reason": "Interactive CLI input() loop, not an agent loop"},
+    {"repo": "huggingface/smolagents", "id": "AST-011", "file": "src/smolagents/_function_type_hints_utils.py:429", "label": "FP", "reason": "Optional dependency ModuleNotFoundError check"},
+    {"repo": "huggingface/smolagents", "id": "AST-012", "file": "src/smolagents/agent_types.py:279", "label": "FP", "reason": "Optional dependency ModuleNotFoundError check"},
+    {"repo": "huggingface/smolagents", "id": "AST-013", "file": "src/smolagents/agent_types.py:105", "label": "FP", "reason": "Optional dependency ModuleNotFoundError check"},
+    {"repo": "huggingface/smolagents", "id": "CFG-014", "file": "examples/async_agent/requirements.txt:1", "label": "TP", "reason": "Unpinned example dependencies"},
+    {"repo": "huggingface/smolagents", "id": "CFG-015", "file": "examples/open_deep_research/requirements.txt:12", "label": "TP", "reason": "Unpinned example dependencies"},
+
+    {"repo": "confident-ai/deepeval", "id": "AST-001", "file": ".scripts/changelog/generate.py:966", "label": "TP", "reason": "Silent except ValueError: pass"},
+    {"repo": "confident-ai/deepeval", "id": "AST-002", "file": ".scripts/changelog/release_notes.py:164", "label": "TP", "reason": "Unbounded pagination while True loop"},
+    {"repo": "confident-ai/deepeval", "id": "AST-003", "file": ".scripts/release.py:320", "label": "FP", "reason": "Interactive CLI input() prompt"},
+    {"repo": "confident-ai/deepeval", "id": "AST-004", "file": ".scripts/release.py:399", "label": "TP", "reason": "Silent CalledProcessError: pass"},
+    {"repo": "confident-ai/deepeval", "id": "AST-005", "file": ".scripts/release.py:385", "label": "TP", "reason": "Silent CalledProcessError: pass"},
+    {"repo": "confident-ai/deepeval", "id": "AST-006", "file": "c.py:276", "label": "TP", "reason": "Broad except Exception: pass"},
+    {"repo": "confident-ai/deepeval", "id": "AST-007", "file": "deepeval/__init__.py:134", "label": "FP", "reason": "Commented optional ModuleNotFoundError version check"},
+    {"repo": "confident-ai/deepeval", "id": "AST-008", "file": "deepeval/__init__.py:125", "label": "TP", "reason": "Silent network RequestException swallow"},
+
+    {"repo": "langchain-ai/langgraph", "id": "CFG-001", "file": "libs/cli/examples/graphs_reqs_a/requirements.txt:1", "label": "TP", "reason": "Unpinned example requirements"},
+    {"repo": "langchain-ai/langgraph", "id": "CFG-002", "file": "libs/cli/examples/graphs_reqs_b/requirements.txt:1", "label": "TP", "reason": "Unpinned example requirements"},
+    {"repo": "langchain-ai/langgraph", "id": "CFG-003", "file": "libs/sdk-py/integration/Dockerfile:16", "label": "TP", "reason": "Mutable :latest-py3.12 Docker tag"},
+
+    {"repo": "stanfordnlp/dspy", "id": "AST-001", "file": "docs/hooks/fetch_stats.py:65", "label": "TP", "reason": "Broad except Exception: pass"},
+    {"repo": "stanfordnlp/dspy", "id": "AST-002", "file": "dspy/adapters/types/base_type.py:66", "label": "TP", "reason": "Silent except TypeError: pass"},
+    {"repo": "stanfordnlp/dspy", "id": "AST-003", "file": "dspy/adapters/types/citation.py:207", "label": "TP", "reason": "Broad except Exception: pass"},
+    {"repo": "stanfordnlp/dspy", "id": "AST-004", "file": "dspy/adapters/xml_adapter.py:403", "label": "FP", "reason": "Deterministic XML parser loop, not an agent loop"},
+    {"repo": "stanfordnlp/dspy", "id": "AST-005", "file": "dspy/adapters/xml_adapter.py:414", "label": "FP", "reason": "Deterministic XML parser loop"},
+    {"repo": "stanfordnlp/dspy", "id": "AST-006", "file": "dspy/adapters/xml_adapter.py:495", "label": "FP", "reason": "Deterministic XML parser loop"},
+    {"repo": "stanfordnlp/dspy", "id": "AST-007", "file": "dspy/adapters/xml_adapter.py:327", "label": "FP", "reason": "Intentional commented ValueError fallback"},
+    {"repo": "stanfordnlp/dspy", "id": "AST-008", "file": "dspy/adapters/xml_adapter.py:467", "label": "FP", "reason": "Deterministic XML parser loop"},
+    {"repo": "stanfordnlp/dspy", "id": "STRUCT-009", "file": ".github/.internal_dspyai/pyproject.toml:1", "label": "FP", "reason": "DSPy is a framework with its own dspy.Evaluate module"},
+
+    {"repo": "mlflow/mlflow", "id": "CFG-001", "file": "dev/requirements.txt:2", "label": "TP", "reason": "Unpinned dev requirements"},
+    {"repo": "crewAIInc/crewAI", "id": "STRUCT-001", "file": "lib/cli/pyproject.toml:1", "label": "FP", "reason": "CLI package, not a RAG application"}
+  ]
+}

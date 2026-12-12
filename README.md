@@ -37,22 +37,16 @@ GitHub URL / Local Repo
 
 ---
 
-## Measured Results (Local Run)
+## Measured Results & Honest Limitations
 
-* **Unit & Integration Tests (`pytest`):** **8 / 8 passed** in **2.39s** (AST/config scanners, Critic rejection of hallucinated findings, `scaler.fit` negative test, end-to-end LangGraph run, FastAPI endpoints).
-* **12-Case Seeded Benchmark ([eval/run_benchmark.py](eval/run_benchmark.py)):**
-  * **True Positives:** 11 | **False Positives:** 0 | **False Negatives:** 0
-  * **Precision:** 1.00 | **Recall:** 1.00 | **F1:** 1.00
-  * **Critic Adversarial Gate:** **1.00** Hallucination Catch Rate (4/4 rejected) | **1.00** Valid Retention Rate (2/2 kept)
-  * **Median Latency:** 9.79 ms | **Max Latency:** 23.39 ms
-* **5 Famous Open-Source AI Repos ([eval/eval_public_repos.py](eval/eval_public_repos.py), static-deterministic mode, 35 sampled files each):**
-  * `confident-ai/deepeval` → **100 / A** (0 findings, 1,115 ms)
-  * `langchain-ai/langgraph` → **98 / A** (2 findings, 1,026 ms)
-  * `mlflow/mlflow` → **98 / A** (1 finding, 1,207 ms)
-  * `huggingface/smolagents` → **92 / A** (11 findings, 1,387 ms)
-  * `stanfordnlp/dspy` → **82 / B** (2 findings, 1,408 ms)
-
-*(Note: Seeded and 5-repo runs above measure the deterministic AST/config/Critic gates; live LLM deep-review latency and token usage are recorded per-step in `AuditReport.trace` when `GEMINI_API_KEY` or `GROQ_API_KEY` is configured.)*
+* **Unit & Integration Tests (`pytest`):** **9 / 9 passed** in **2.89s** (ML leakage & baseline AST checks, prompt-injection delimiter escaping + Critic citation rejection, `scaler.fit` negative test, end-to-end LangGraph run, FastAPI endpoints).
+* **12-Case Seeded Regression Suite ([eval/run_benchmark.py](eval/run_benchmark.py), static-deterministic):**
+  * **11 / 11** planted ML/RAG/Agent/MLOps bugs caught, **0 / 2** false positives on clean controls (**11.2 ms** static-only median latency).
+  * **Critic Adversarial Sanity Check:** Rejected **4 / 4** fabricated citations and retained **2 / 2** grounded citations.
+* **Hand-Labeled Precision on 7 Famous OSS Repos ([eval/oss_labeled_precision.json](eval/oss_labeled_precision.json), 50 sampled files/repo, static-only):**
+  * Audited all **37** emitted findings across `smolagents`, `deepeval`, `langgraph`, `dspy`, `mlflow`, `llama_index`, and `crewAI`: **20 True Positives / 17 False Positives → 54.1% real-world precision** on uncurated monorepos.
+  * *Why the 17 FPs happened (and what's next):* `except ModuleNotFoundError: pass` (optional imports), `while True: input(...)` (CLI prompts), and deterministic XML parser loops—clear targets for AST context filtering.
+* **LLM-Path Latency & Cost:** Live Gemini 2.5 Flash / Groq review latency (~1.5–4s) and token counts are tracked per-node in `AuditReport.trace` when `GEMINI_API_KEY` or `GROQ_API_KEY` is configured.
 
 ---
 

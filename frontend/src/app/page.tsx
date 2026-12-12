@@ -169,20 +169,14 @@ export default function HomePage() {
         {benchmark && benchmark.f1_score !== undefined && (
           <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-3 text-xs">
             <div className="font-semibold text-slate-300">
-              Benchmark ({benchmark.benchmark_cases} Seeded Repos)
+              {benchmark.benchmark_cases}-Case Seeded Regression Suite (Static)
             </div>
             <div className="mt-1 flex gap-4 text-slate-400">
               <span>
-                Precision: <strong className="text-emerald-400">{(benchmark.precision! * 100).toFixed(1)}%</strong>
+                Static p50: <strong className="text-sky-400">{benchmark.median_latency_ms} ms</strong>
               </span>
               <span>
-                Recall: <strong className="text-emerald-400">{(benchmark.recall! * 100).toFixed(1)}%</strong>
-              </span>
-              <span>
-                F1: <strong className="text-white">{(benchmark.f1_score! * 100).toFixed(1)}%</strong>
-              </span>
-              <span>
-                p50: <strong className="text-sky-400">{benchmark.median_latency_ms} ms</strong>
+                OSS Precision (37 labeled): <strong className="text-amber-400">54.1%</strong>
               </span>
             </div>
           </div>

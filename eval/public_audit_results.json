@@ -7,44 +7,134 @@
       "AGENT",
       "MLOPS"
     ],
-    "files_scanned": 35,
-    "score": 92,
-    "grade": "A",
-    "findings_count": 11,
+    "files_scanned": 50,
+    "score": 74,
+    "grade": "C",
+    "findings_count": 15,
     "critic_rejected": 0,
-    "latency_ms": 1387.24,
+    "latency_ms": 1458.47,
     "tokens": 0,
     "provider": "none (static-only)",
-    "top_findings": [
+    "all_findings": [
       {
+        "id": "AST-001",
         "severity": "MEDIUM",
         "category": "error_handling",
         "title": "Silent `except: pass` swallows runtime failures",
-        "file": "examples/open_deep_research/scripts/mdconvert.py:274"
+        "file": "examples/open_deep_research/scripts/mdconvert.py:274",
+        "evidence": "except Exception:\n            pass"
       },
       {
+        "id": "AST-002",
         "severity": "MEDIUM",
         "category": "error_handling",
         "title": "Silent `except: pass` swallows runtime failures",
-        "file": "examples/open_deep_research/scripts/mdconvert.py:992"
+        "file": "examples/open_deep_research/scripts/mdconvert.py:992",
+        "evidence": "except FileNotFoundError:\n            pass"
       },
       {
+        "id": "AST-003",
         "severity": "MEDIUM",
         "category": "error_handling",
         "title": "Silent `except: pass` swallows runtime failures",
-        "file": "examples/open_deep_research/scripts/mdconvert.py:994"
+        "file": "examples/open_deep_research/scripts/mdconvert.py:994",
+        "evidence": "except IsADirectoryError:\n            pass"
       },
       {
+        "id": "AST-004",
         "severity": "MEDIUM",
         "category": "error_handling",
         "title": "Silent `except: pass` swallows runtime failures",
-        "file": "examples/open_deep_research/scripts/mdconvert.py:996"
+        "file": "examples/open_deep_research/scripts/mdconvert.py:996",
+        "evidence": "except PermissionError:\n            pass"
       },
       {
+        "id": "AST-005",
         "severity": "MEDIUM",
         "category": "error_handling",
         "title": "Silent `except: pass` swallows runtime failures",
-        "file": "examples/open_deep_research/scripts/mdconvert.py:318"
+        "file": "examples/open_deep_research/scripts/mdconvert.py:318",
+        "evidence": "except Exception:\n                pass"
+      },
+      {
+        "id": "AST-006",
+        "severity": "MEDIUM",
+        "category": "error_handling",
+        "title": "Silent `except: pass` swallows runtime failures",
+        "file": "examples/open_deep_research/scripts/mdconvert.py:864",
+        "evidence": "except Exception:\n                pass"
+      },
+      {
+        "id": "AST-007",
+        "severity": "MEDIUM",
+        "category": "error_handling",
+        "title": "Silent `except: pass` swallows runtime failures",
+        "file": "examples/open_deep_research/scripts/mdconvert.py:921",
+        "evidence": "except Exception:\n                pass"
+      },
+      {
+        "id": "AST-008",
+        "severity": "MEDIUM",
+        "category": "error_handling",
+        "title": "Silent `except: pass` swallows runtime failures",
+        "file": "examples/open_deep_research/scripts/mdconvert.py:443",
+        "evidence": "except Exception:\n                        pass"
+      },
+      {
+        "id": "AST-009",
+        "severity": "MEDIUM",
+        "category": "error_handling",
+        "title": "Silent `except: pass` swallows runtime failures",
+        "file": "examples/open_deep_research/scripts/text_web_browser.py:304",
+        "evidence": "except NameError:\n                        pass"
+      },
+      {
+        "id": "AST-010",
+        "severity": "HIGH",
+        "category": "agent_guardrail",
+        "title": "Unbounded `while True` loop without visible step/iteration cap",
+        "file": "examples/plan_customization/plan_customization.py:29",
+        "evidence": "while True:\n        choice = input(\"\\nChoose an option:\\n1. Approve plan\\n2. Modify plan\\n3. Cancel\\nYour choice (1-3): \").strip()\n        if choice in [\"1\", \"2"
+      },
+      {
+        "id": "AST-011",
+        "severity": "MEDIUM",
+        "category": "error_handling",
+        "title": "Silent `except: pass` swallows runtime failures",
+        "file": "src/smolagents/_function_type_hints_utils.py:429",
+        "evidence": "except ModuleNotFoundError:\n            pass"
+      },
+      {
+        "id": "AST-012",
+        "severity": "MEDIUM",
+        "category": "error_handling",
+        "title": "Silent `except: pass` swallows runtime failures",
+        "file": "src/smolagents/agent_types.py:279",
+        "evidence": "except ModuleNotFoundError:\n        pass"
+      },
+      {
+        "id": "AST-013",
+        "severity": "MEDIUM",
+        "category": "error_handling",
+        "title": "Silent `except: pass` swallows runtime failures",
+        "file": "src/smolagents/agent_types.py:105",
+        "evidence": "except ModuleNotFoundError:\n                pass"
+      },
+      {
+        "id": "CFG-014",
+        "severity": "LOW",
+        "category": "mlops_infra",
+        "title": "4 unpinned dependencies in `examples/async_agent/requirements.txt`",
+        "file": "examples/async_agent/requirements.txt:1",
+        "evidence": "smolagents, starlette, anyio, uvicorn"
+      },
+      {
+        "id": "CFG-015",
+        "severity": "LOW",
+        "category": "mlops_infra",
+        "title": "13 unpinned dependencies in `examples/open_deep_research/requirements.txt`",
+        "file": "examples/open_deep_research/requirements.txt:12",
+        "evidence": "openpyxl, chess, sympy, pubchempy, Bio"
       }
     ]
   },
@@ -55,42 +145,120 @@
       "AGENT",
       "MLOPS"
     ],
-    "files_scanned": 35,
-    "score": 100,
-    "grade": "A",
-    "findings_count": 0,
+    "files_scanned": 50,
+    "score": 52,
+    "grade": "D",
+    "findings_count": 8,
     "critic_rejected": 0,
-    "latency_ms": 1114.87,
+    "latency_ms": 1368.1,
     "tokens": 0,
     "provider": "none (static-only)",
-    "top_findings": []
+    "all_findings": [
+      {
+        "id": "AST-001",
+        "severity": "MEDIUM",
+        "category": "error_handling",
+        "title": "Silent `except: pass` swallows runtime failures",
+        "file": ".scripts/changelog/generate.py:966",
+        "evidence": "except ValueError:\n                    pass"
+      },
+      {
+        "id": "AST-002",
+        "severity": "HIGH",
+        "category": "agent_guardrail",
+        "title": "Unbounded `while True` loop without visible step/iteration cap",
+        "file": ".scripts/changelog/release_notes.py:164",
+        "evidence": "while True:\n            batch = gh_request(\n                f\"/repos/{OWNER}/{REPO}/pulls/{number}/files?per_page=100&page={page}\"\n            )\n            if "
+      },
+      {
+        "id": "AST-003",
+        "severity": "HIGH",
+        "category": "agent_guardrail",
+        "title": "Unbounded `while True` loop without visible step/iteration cap",
+        "file": ".scripts/release.py:320",
+        "evidence": "while True:\n        try:\n            answer = input(\n                f\"  {target.name}: {current} ->{suggestion} \"\n            ).strip()\n        except EOFError"
+      },
+      {
+        "id": "AST-004",
+        "severity": "MEDIUM",
+        "category": "error_handling",
+        "title": "Silent `except: pass` swallows runtime failures",
+        "file": ".scripts/release.py:399",
+        "evidence": "except subprocess.CalledProcessError:\n        pass"
+      },
+      {
+        "id": "AST-005",
+        "severity": "MEDIUM",
+        "category": "error_handling",
+        "title": "Silent `except: pass` swallows runtime failures",
+        "file": ".scripts/release.py:385",
+        "evidence": "except subprocess.CalledProcessError:\n            pass"
+      },
+      {
+        "id": "AST-006",
+        "severity": "MEDIUM",
+        "category": "error_handling",
+        "title": "Silent `except: pass` swallows runtime failures",
+        "file": "c.py:276",
+        "evidence": "except (asyncio.CancelledError, Exception):\n            pass"
+      },
+      {
+        "id": "AST-007",
+        "severity": "MEDIUM",
+        "category": "error_handling",
+        "title": "Silent `except: pass` swallows runtime failures",
+        "file": "deepeval/__init__.py:134",
+        "evidence": "except ModuleNotFoundError:\n        # they're just getting the versions\n        pass"
+      },
+      {
+        "id": "AST-008",
+        "severity": "MEDIUM",
+        "category": "error_handling",
+        "title": "Silent `except: pass` swallows runtime failures",
+        "file": "deepeval/__init__.py:125",
+        "evidence": "except (\n            requests.exceptions.RequestException,\n            requests.exceptions.ConnectionError,\n            requests.exceptions.HTTPError,\n         "
+      }
+    ]
   },
   {
     "repo": "langchain-ai/langgraph",
     "stacks": [
       "RAG",
-      "AGENT"
+      "AGENT",
+      "MLOPS"
     ],
-    "files_scanned": 35,
-    "score": 98,
+    "files_scanned": 50,
+    "score": 92,
     "grade": "A",
-    "findings_count": 2,
+    "findings_count": 3,
     "critic_rejected": 0,
-    "latency_ms": 1026.26,
+    "latency_ms": 1026.18,
     "tokens": 0,
     "provider": "none (static-only)",
-    "top_findings": [
+    "all_findings": [
       {
+        "id": "CFG-001",
         "severity": "LOW",
         "category": "mlops_infra",
         "title": "4 unpinned dependencies in `libs/cli/examples/graphs_reqs_a/requirements.txt`",
-        "file": "libs/cli/examples/graphs_reqs_a/requirements.txt:1"
+        "file": "libs/cli/examples/graphs_reqs_a/requirements.txt:1",
+        "evidence": "requests, langchain_anthropic, langchain_openai, langchain_community"
       },
       {
+        "id": "CFG-002",
         "severity": "LOW",
         "category": "mlops_infra",
         "title": "4 unpinned dependencies in `libs/cli/examples/graphs_reqs_b/requirements.txt`",
-        "file": "libs/cli/examples/graphs_reqs_b/requirements.txt:1"
+        "file": "libs/cli/examples/graphs_reqs_b/requirements.txt:1",
+        "evidence": "requests, langchain_anthropic, langchain_openai, langchain_community"
+      },
+      {
+        "id": "CFG-003",
+        "severity": "MEDIUM",
+        "category": "mlops_infra",
+        "title": "Dockerfile uses mutable `:latest` base image tag",
+        "file": "libs/sdk-py/integration/Dockerfile:16",
+        "evidence": "FROM langchain/langgraph-api:latest-py3.12"
       }
     ]
   },
@@ -102,49 +270,156 @@
       "AGENT",
       "MLOPS"
     ],
-    "files_scanned": 35,
-    "score": 82,
-    "grade": "B",
-    "findings_count": 2,
+    "files_scanned": 50,
+    "score": 52,
+    "grade": "D",
+    "findings_count": 9,
     "critic_rejected": 0,
-    "latency_ms": 1407.6,
+    "latency_ms": 1492.08,
     "tokens": 0,
     "provider": "none (static-only)",
-    "top_findings": [
+    "all_findings": [
       {
+        "id": "AST-001",
         "severity": "MEDIUM",
         "category": "error_handling",
         "title": "Silent `except: pass` swallows runtime failures",
-        "file": "docs/hooks/fetch_stats.py:65"
+        "file": "docs/hooks/fetch_stats.py:65",
+        "evidence": "except Exception:\n        pass"
       },
       {
+        "id": "AST-002",
+        "severity": "MEDIUM",
+        "category": "error_handling",
+        "title": "Silent `except: pass` swallows runtime failures",
+        "file": "dspy/adapters/types/base_type.py:66",
+        "evidence": "except TypeError:\n            pass"
+      },
+      {
+        "id": "AST-003",
+        "severity": "MEDIUM",
+        "category": "error_handling",
+        "title": "Silent `except: pass` swallows runtime failures",
+        "file": "dspy/adapters/types/citation.py:207",
+        "evidence": "except Exception:\n            pass"
+      },
+      {
+        "id": "AST-004",
+        "severity": "HIGH",
+        "category": "agent_guardrail",
+        "title": "Unbounded `while True` loop without visible step/iteration cap",
+        "file": "dspy/adapters/xml_adapter.py:403",
+        "evidence": "while True:\n            match = _compile_xml_pattern(pattern).match(self.text, self.pos, partial=not self.final)\n            if not match:\n                raise"
+      },
+      {
+        "id": "AST-005",
+        "severity": "HIGH",
+        "category": "agent_guardrail",
+        "title": "Unbounded `while True` loop without visible step/iteration cap",
+        "file": "dspy/adapters/xml_adapter.py:414",
+        "evidence": "while True:\n            self.pos = _xml_whitespace.match(self.text, self.pos).end()\n            if not self.final and (\n                self.pos == len(self.tex"
+      },
+      {
+        "id": "AST-006",
+        "severity": "HIGH",
+        "category": "agent_guardrail",
+        "title": "Unbounded `while True` loop without visible step/iteration cap",
+        "file": "dspy/adapters/xml_adapter.py:495",
+        "evidence": "while True:\n            if self.thought:\n                closing = f\"</{self.thought}>\"\n                end = self.buffer.find(closing)\n                if end <"
+      },
+      {
+        "id": "AST-007",
+        "severity": "MEDIUM",
+        "category": "error_handling",
+        "title": "Silent `except: pass` swallows runtime failures",
+        "file": "dspy/adapters/xml_adapter.py:327",
+        "evidence": "except ValueError:\n                    pass  # Enum member names need the original annotation during field validation."
+      },
+      {
+        "id": "AST-008",
+        "severity": "HIGH",
+        "category": "agent_guardrail",
+        "title": "Unbounded `while True` loop without visible step/iteration cap",
+        "file": "dspy/adapters/xml_adapter.py:467",
+        "evidence": "while True:\n                        value, self.pos = parser.read(self.text, self.pos, final=self.final)\n                        values.append(value)\n          "
+      },
+      {
+        "id": "STRUCT-009",
         "severity": "HIGH",
         "category": "rag_eval",
         "title": "RAG stack detected without automated faithfulness/retrieval evals",
-        "file": ".github/.internal_dspyai/pyproject.toml:1"
+        "file": ".github/.internal_dspyai/pyproject.toml:1",
+        "evidence": "No DeepEval, Ragas, or retrieval benchmark harness detected."
       }
     ]
   },
   {
     "repo": "mlflow/mlflow",
     "stacks": [
+      "ML",
+      "RAG",
       "AGENT",
       "MLOPS"
     ],
-    "files_scanned": 35,
+    "files_scanned": 50,
     "score": 98,
     "grade": "A",
     "findings_count": 1,
     "critic_rejected": 0,
-    "latency_ms": 1206.62,
+    "latency_ms": 1099.41,
     "tokens": 0,
     "provider": "none (static-only)",
-    "top_findings": [
+    "all_findings": [
       {
+        "id": "CFG-001",
         "severity": "LOW",
         "category": "mlops_infra",
         "title": "9 unpinned dependencies in `dev/requirements.txt`",
-        "file": "dev/requirements.txt:2"
+        "file": "dev/requirements.txt:2",
+        "evidence": "click, requests, packaging, pydantic, pyyaml"
+      }
+    ]
+  },
+  {
+    "repo": "run-llama/llama_index",
+    "stacks": [
+      "ML",
+      "RAG",
+      "AGENT",
+      "MLOPS"
+    ],
+    "files_scanned": 50,
+    "score": 100,
+    "grade": "A",
+    "findings_count": 0,
+    "critic_rejected": 0,
+    "latency_ms": 861.43,
+    "tokens": 0,
+    "provider": "none (static-only)",
+    "all_findings": []
+  },
+  {
+    "repo": "crewAIInc/crewAI",
+    "stacks": [
+      "RAG",
+      "AGENT"
+    ],
+    "files_scanned": 50,
+    "score": 88,
+    "grade": "B",
+    "findings_count": 1,
+    "critic_rejected": 0,
+    "latency_ms": 200.67,
+    "tokens": 0,
+    "provider": "none (static-only)",
+    "all_findings": [
+      {
+        "id": "STRUCT-001",
+        "severity": "HIGH",
+        "category": "rag_eval",
+        "title": "RAG stack detected without automated faithfulness/retrieval evals",
+        "file": "lib/cli/pyproject.toml:1",
+        "evidence": "No DeepEval, Ragas, or retrieval benchmark harness detected."
       }
     ]
   }
