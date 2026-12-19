@@ -1,0 +1,26 @@
+{
+  "dataset_size": 20,
+  "category_accuracy": 1.0,
+  "routing_action_accuracy": 0.9,
+  "kb_top1_recall": 0.824,
+  "citation_validity_rate": 1.0,
+  "median_latency_ms": 10.27,
+  "misclassified_or_misrouted": [
+    {
+      "id": "T-15",
+      "expected_category": "general",
+      "got_category": "general",
+      "expected_action": "escalate_human",
+      "got_action": "auto_respond",
+      "confidence": 0.622
+    },
+    {
+      "id": "T-16",
+      "expected_category": "billing",
+      "got_category": "billing",
+      "expected_action": "escalate_human",
+      "got_action": "auto_respond",
+      "confidence": 0.557
+    }
+  ]
+}

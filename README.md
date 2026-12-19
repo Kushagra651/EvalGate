@@ -1,84 +1,97 @@
-# EvalGate — Multi-Agent ML, RAG & Agent Repo Auditor
+# TicketPilot — Multi-Agent Support Ticket Triage & Resolution
 
-> Stateful **LangGraph** multi-agent system that audits GitHub ML, RAG, AI Agent, and MLOps repositories using deterministic Python `ast` + config/secret scanners, LLM deep review (Gemini 2.5 Flash / Groq fallback), and a deterministic **Critic self-correction gate** that rejects ungrounded findings.
+> A simple, deployable **LangGraph** support-ticket pipeline that classifies incoming tickets, retrieves matching Help Center articles, drafts grounded replies with KB citations, and escalates low-confidence or sensitive tickets to a human queue.
 
 ---
 
 ## Architecture
 
 ```text
-GitHub URL / Local Repo
+Incoming Support Ticket (Zendesk / Intercom / Web Form)
          │
          ▼
 ┌─────────────────────┐
-│  1. profiler_router │  Detects ML / RAG / AGENT / MLOPS stack signals
-└─────────┬───────────┘
+│  1. triage_agent    │  Classifies category (billing, bug, account, security,
+└─────────┬───────────┘  feature_request, general) & priority (low → urgent)
           │
           ▼
 ┌─────────────────────┐
-│  2. static_auditor  │  Deterministic Python AST (leakage, missing baseline,
-└─────────┬───────────┘  unbounded loops, eval/pickle) + .env/Docker/secret scan
+│  2. kb_retriever    │  TF-IDF / keyword-overlap search over Help Center KB
+└─────────┬───────────┘  (top-3 articles with normalized confidence scores)
           │
           ▼
 ┌─────────────────────┐
-│  3. llm_reviewer    │◄──┐ Gemini 2.5 Flash / Groq Llama 3.3 70B JSON review
-└─────────┬───────────┘   │
-          │               │ (Retry with exact hallucination feedback, max 2x)
-          ▼               │
-┌─────────────────────┐   │
-│  4. critic_verifier │───┘ Deterministic grounding check: file exists + line
-└─────────┬───────────┘     bounds + evidence token match
+│  3. drafter_agent   │  Writes grounded reply citing [KB-XXX]
+└─────────┬───────────┘  (uses Gemini 2.5 Flash if key set, else deterministic)
           │
           ▼
 ┌─────────────────────┐
-│ 5. test_synthesizer │  Generates runnable pytest + runtime data-boundary checks
-└─────────────────────┘
+│ 4. guardrail_router │  auto_respond  if score ≥ 0.42 & policy checks pass
+└─────────────────────┘  escalate_human for security, urgent, $100+ refunds,
+                         or low KB confidence
 ```
 
 ---
 
-## Measured Results & Honest Limitations
+## How to Integrate Into a Company's Existing System
 
-* **Unit & Integration Tests (`pytest`):** **9 / 9 passed** in **2.89s** (ML leakage & baseline AST checks, prompt-injection delimiter escaping + Critic citation rejection, `scaler.fit` negative test, end-to-end LangGraph run, FastAPI endpoints).
-* **12-Case Seeded Regression Suite ([eval/run_benchmark.py](eval/run_benchmark.py), static-deterministic):**
-  * **11 / 11** planted ML/RAG/Agent/MLOps bugs caught, **0 / 2** false positives on clean controls (**11.2 ms** static-only median latency).
-  * **Critic Adversarial Sanity Check:** Rejected **4 / 4** fabricated citations and retained **2 / 2** grounded citations.
-* **Hand-Labeled Precision on 7 Famous OSS Repos ([eval/oss_labeled_precision.json](eval/oss_labeled_precision.json), 50 sampled files/repo, static-only):**
-  * Audited all **37** emitted findings across `smolagents`, `deepeval`, `langgraph`, `dspy`, `mlflow`, `llama_index`, and `crewAI`: **20 True Positives / 17 False Positives → 54.1% real-world precision** on uncurated monorepos.
-  * *Why the 17 FPs happened (and what's next):* `except ModuleNotFoundError: pass` (optional imports), `while True: input(...)` (CLI prompts), and deterministic XML parser loops—clear targets for AST context filtering.
-* **LLM-Path Latency & Cost:** Live Gemini 2.5 Flash / Groq review latency (~1.5–4s) and token counts are tracked per-node in `AuditReport.trace` when `GEMINI_API_KEY` or `GROQ_API_KEY` is configured.
+If an interviewer asks *"how would you plug this into our support system?"*, the integration is intentionally simple:
+
+1. **Webhook / API Drop-In:** Point your helpdesk webhook (Zendesk, Intercom, Freshdesk, or Jira Service Management) at `POST /api/v1/tickets/resolve`.
+2. **Swap the KB Source:** Replace the 12 sample articles in `backend/app/kb.py` with your real Help Center export (Markdown / Notion / Confluence / Zendesk Guide API).
+3. **Human-in-the-Loop Routing:**
+   - When `action == "auto_respond"` → post `draft_reply` or save it as an agent macro.
+   - When `action == "escalate_human"` → tag the ticket with `escalation_reason`, set priority, and route to the right team queue (Security, Billing, or L2 Support).
+4. **Monitor:** Scrape `GET /api/v1/metrics` to track `escalation_rate` and auto-resolution volume.
 
 ---
 
 ## Quick Start (Local)
 
-### 1. Backend (FastAPI + LangGraph + MCP)
+### 1. Backend (FastAPI + LangGraph)
 ```bash
 cd backend
 pip install -r requirements.txt
-cp .env.example .env   # add GEMINI_API_KEY or GROQ_API_KEY
+# Works out of the box in deterministic mode; optionally set GEMINI_API_KEY in .env
 uvicorn app.main:app --reload --port 8000
-```
-Optional MCP server:
-```bash
-python -m app.mcp_server
 ```
 
 ### 2. Frontend (Next.js)
 ```bash
 cd frontend
-cp .env.example .env.local   # NEXT_PUBLIC_API_URL=http://localhost:8000
 npm install
 npm run dev
 ```
+Open `http://localhost:3000`.
+
+### 3. Tests & Evaluation
+```bash
+cd backend
+pytest -v tests/test_ticketpilot.py
+
+# Run the 20-ticket offline evaluation (saves eval/ticket_eval_results.json)
+python ../eval/run_ticket_eval.py
+```
+
+---
+
+## Evaluation Approach (Honest & Reproducible)
+
+[eval/tickets_dataset.json](eval/tickets_dataset.json) contains **20 realistic support tickets** spanning billing, refunds, account/SSO, API bugs, security breaches, feature requests, and intentionally out-of-scope/ambiguous tickets (legal MSA redlines, iOS crash, VAT invoice update, lost 2FA phone).
+
+Run `python eval/run_ticket_eval.py` to measure:
+- **Category accuracy**
+- **Routing action accuracy** (`auto_respond` vs `escalate_human`)
+- **KB top-1 recall** (for tickets that have a matching article)
+- **Citation validity rate** (every cited `[KB-XXX]` exists in the KB)
+- **Median latency (ms)**
+- **Exact list of misclassified/misrouted tickets** so failure modes are visible and never hidden.
+
+*(No inflated `1.00 F1` claims — run the script locally and report the exact output from `eval/ticket_eval_results.json`.)*
 
 ---
 
 ## Deployment (Free Tier)
 
-1. **Backend → Hugging Face Spaces (Docker) or Render:**
-   * Deploy using `backend/Dockerfile` (exposes port `7860` / `$PORT`).
-   * Set `GEMINI_API_KEY` (and optionally `GROQ_API_KEY`, `GITHUB_TOKEN`, `ALLOWED_ORIGINS`).
-2. **Frontend → Vercel:**
-   * Import the repo on Vercel with Root Directory set to `frontend`.
-   * Set environment variable `NEXT_PUBLIC_API_URL` to your deployed backend URL.
+1. **Backend → Render or Hugging Face Spaces (Docker):** Deploy `backend/` using `backend/Dockerfile` (`ALLOWED_ORIGINS` set to your frontend URL, optional `GEMINI_API_KEY`).
+2. **Frontend → Vercel:** Import the repo with Root Directory `frontend` and set `NEXT_PUBLIC_API_URL` to your deployed backend URL.

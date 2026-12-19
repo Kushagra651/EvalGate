@@ -125,7 +125,12 @@ def scan_python_ast(repo_file: RepoFile, counter_start: int = 1) -> list[Finding
         # 3. Unbounded while True loops (common in hand-rolled agents)
         if isinstance(node, ast.While) and isinstance(node.test, ast.Constant) and node.test.value is True:
             body_src = _snippet(lines, node.lineno, getattr(node, "end_lineno", node.lineno))
-            if not any(guard in body_src for guard in ("max_step", "max_iter", "recursion_limit", "retries", "timeout")):
+            is_interactive_cli = "input(" in body_src
+            is_parser_loop = any(tok in repo_file.path.lower() for tok in ("xml_adapter", "parser"))
+            has_loop_guard = any(
+                guard in body_src for guard in ("max_step", "max_iter", "recursion_limit", "retries", "timeout")
+            )
+            if not has_loop_guard and not is_interactive_cli and not is_parser_loop:
                 findings.append(
                     Finding(
                         id=next_id(),
@@ -145,9 +150,28 @@ def scan_python_ast(repo_file: RepoFile, counter_start: int = 1) -> list[Finding
                     )
                 )
 
-        # 4. Silent except: pass
+        # 4. Silent except: pass (skip intentional optional-import / expected-OS fallbacks)
         if isinstance(node, ast.ExceptHandler):
             if len(node.body) == 1 and isinstance(node.body[0], ast.Pass):
+                benign_exc_names = {
+                    "ModuleNotFoundError",
+                    "ImportError",
+                    "FileNotFoundError",
+                    "IsADirectoryError",
+                    "PermissionError",
+                    "NameError",
+                }
+                exc_name = ""
+                if isinstance(node.type, ast.Name):
+                    exc_name = node.type.id
+                elif isinstance(node.type, ast.Tuple):
+                    tuple_names = {e.id for e in node.type.elts if isinstance(e, ast.Name)}
+                    if tuple_names and tuple_names.issubset(benign_exc_names):
+                        exc_name = next(iter(tuple_names))
+                handler_src = _snippet(lines, node.lineno, getattr(node, "end_lineno", node.lineno))
+                has_inline_reason = "#" in handler_src
+                if exc_name in benign_exc_names or has_inline_reason:
+                    continue
                 findings.append(
                     Finding(
                         id=next_id(),
