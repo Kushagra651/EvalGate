@@ -1,4 +1,4 @@
-# TicketPilot — Multi-Agent Support Ticket Triage & Resolution
+# QueueZero — Multi-Agent Support Ticket Triage & Resolution
 
 > A simple, deployable **LangGraph** support-ticket pipeline that classifies incoming tickets, retrieves matching Help Center articles, drafts grounded replies with KB citations, and escalates low-confidence or sensitive tickets to a human queue.
 
